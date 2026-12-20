@@ -6,8 +6,7 @@ import AIXIKLogo from "./AIXIKLogo";
 import { TrackedAnchor } from "./TrackedLink";
 import { CookieSettingsButton } from "./CookieConsent";
 import { Link } from "@/i18n/navigation";
-
-const CALENDLY_URL = process.env.NEXT_PUBLIC_CALENDLY_URL || "https://calendly.com";
+import { BOOKING_URL } from "@/lib/booking";
 
 export default async function Footer() {
   const t = await getTranslations("Footer");
@@ -106,7 +105,7 @@ export default async function Footer() {
               >
                 info@aixik.eu
               </a>
-              <TrackedAnchor href={CALENDLY_URL} className="font-body text-sm link-on-dark" ctaType="booking" location="footer">
+              <TrackedAnchor href={BOOKING_URL} className="font-body text-sm link-on-dark" ctaType="booking" location="footer">
                 {t("bookCall")}
               </TrackedAnchor>
               <a

@@ -92,46 +92,49 @@ export default function CookieConsent() {
 
   if (!visible) return null;
 
+  // A slim bar along the bottom edge, so it doesn't sit over the page's main buttons.
   return (
     <div
-      className="fixed z-[70] bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-auto sm:max-w-[400px] font-body p-5 rounded-2xl"
+      className="fixed z-[70] inset-x-0 bottom-0 sm:inset-x-auto sm:bottom-5 sm:left-1/2 sm:-translate-x-1/2 sm:w-[min(880px,calc(100%-48px))] font-body px-4 pt-3.5 pb-4 sm:p-4 sm:pl-6 rounded-t-2xl sm:rounded-2xl"
       style={{
         backgroundColor: "var(--section-light)",
         border: "1px solid var(--section-light-border)",
         color: "var(--section-light-text)",
-        boxShadow: "0 20px 60px rgba(0,0,0,0.25)",
+        boxShadow: "0 12px 40px rgba(0,0,0,0.22)",
       }}
       role="dialog"
       aria-labelledby="cookie-consent-title"
       aria-describedby="cookie-consent-body"
     >
-      <p id="cookie-consent-title" className="font-heading text-base font-bold mb-2">
-        {t("title")}
-      </p>
-      <p id="cookie-consent-body" className="text-sm leading-relaxed mb-4">
-        {t("body")}{" "}
-        <Link href="/privacy" className="underline" style={{ textUnderlineOffset: 3 }}>
-          {t("privacyLink")}
-        </Link>
-      </p>
-      {/* Both choices carry the same weight on purpose. */}
-      <div className="flex gap-3">
-        <button
-          type="button"
-          onClick={() => decide("denied")}
-          className="uc-btn uc-btn-dark flex-1"
-          style={{ padding: "10px 16px" }}
-        >
-          {t("decline")}
-        </button>
-        <button
-          type="button"
-          onClick={() => decide("granted")}
-          className="uc-btn uc-btn-dark flex-1"
-          style={{ padding: "10px 16px" }}
-        >
-          {t("accept")}
-        </button>
+      <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6">
+        <p id="cookie-consent-body" className="text-[13px] sm:text-sm leading-snug sm:leading-relaxed flex-1">
+          <span id="cookie-consent-title" className="font-heading font-bold">
+            {t("title")}:
+          </span>{" "}
+          {t("body")}{" "}
+          <Link href="/privacy" className="underline" style={{ textUnderlineOffset: 3 }}>
+            {t("privacyLink")}
+          </Link>
+        </p>
+        {/* Both choices carry the same weight on purpose. */}
+        <div className="flex gap-2 sm:shrink-0">
+          <button
+            type="button"
+            onClick={() => decide("denied")}
+            className="uc-btn uc-btn-dark flex-1 sm:flex-none"
+            style={{ padding: "9px 16px" }}
+          >
+            {t("decline")}
+          </button>
+          <button
+            type="button"
+            onClick={() => decide("granted")}
+            className="uc-btn uc-btn-dark flex-1 sm:flex-none"
+            style={{ padding: "9px 16px" }}
+          >
+            {t("accept")}
+          </button>
+        </div>
       </div>
     </div>
   );

@@ -6,7 +6,7 @@
  *
  * Events:
  * - generate_lead  { lead_source: "quote_form" | "chat", services? }
- * - cta_click      { cta_type: "quote" | "chat" | "booking", cta_location, service? }
+ * - cta_click      { cta_type: "quote" | "chat" | "booking" | "email", cta_location, service? }
  * - chat_open      { trigger: "launcher" | "nudge" | "ask_button" }
  */
 export type TrackEvent = "generate_lead" | "cta_click" | "chat_open";

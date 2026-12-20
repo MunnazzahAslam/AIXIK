@@ -122,7 +122,10 @@
       "An honest assessment, even if the answer is no"
     ],
     "example": "Example",
-    "faqHeading": "Common questions"
+    "faqHeading": "Common questions",
+    "concept": "Concept build",
+    "conceptNote": "Concept builds: fictional brands that AIXIK designed and built.",
+    "stepLabel": "Step"
   },
   "UseCases": {
     "navLabel": "Use cases",
