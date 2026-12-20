@@ -122,7 +122,10 @@
       "Ehrliche Einschätzung, auch wenn die Antwort Nein ist"
     ],
     "example": "Beispiel",
-    "faqHeading": "Häufige Fragen"
+    "faqHeading": "Häufige Fragen",
+    "concept": "Konzept-Build",
+    "conceptNote": "Konzept-Builds: fiktive Marken, die AIXIK entworfen und entwickelt hat.",
+    "stepLabel": "Schritt"
   },
   "UseCases": {
     "navLabel": "Anwendungsfälle",

@@ -5,6 +5,8 @@ import { routing, type Locale } from "@/i18n/routing";
 import Nav from "@/app/components/Nav";
 import Footer from "@/app/components/Footer";
 import ServicePage from "@/app/components/services/ServicePage";
+import DocServicePage from "@/app/components/services/DocServicePage";
+import { pageDoc } from "@/data/service-pages";
 import { SERVICES, findService, servicePath } from "@/data/services";
 import { siteUrl } from "@/data/use-cases";
 
@@ -20,10 +22,11 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const s = findService(locale, slug);
   if (!s) return {};
   const url = siteUrl(locale, servicePath(locale, s));
-  // The keyword-led heading, not the short menu name: it is what people search for.
-  // Soft hyphens only guide line breaks in the heading; keep them out of the title.
-  const title = `${s.heading[locale].replace(/\u00AD/g, "")} | AIXIK`;
-  const description = s.meta.description[locale];
+  // Pages written as documents carry their own title and description; the rest use the
+  // keyword-led heading. Soft hyphens only guide line breaks in the heading; keep them out of the title.
+  const doc = pageDoc(s.id, locale);
+  const title = doc ? doc.title : `${s.heading[locale].replace(/\u00AD/g, "")} | AIXIK`;
+  const description = doc ? doc.meta : s.meta.description[locale];
 
   return {
     title: { absolute: title },
@@ -52,11 +55,12 @@ export default async function ServiceRoute({ params }: { params: Params }) {
     if (other) permanentRedirect(`${locale === "de" ? "/de" : ""}${servicePath(locale, other)}`);
     notFound();
   }
+  const doc = pageDoc(s.id, locale);
 
   return (
     <main>
       <Nav />
-      <ServicePage service={s} locale={locale} />
+      {doc ? <DocServicePage service={s} doc={doc} locale={locale} /> : <ServicePage service={s} locale={locale} />}
       <Footer />
     </main>
   );

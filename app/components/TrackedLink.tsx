@@ -3,7 +3,7 @@
 import { Link } from "@/i18n/navigation";
 import { track } from "@/lib/track";
 
-type TrackProps = { ctaType: "quote" | "chat" | "booking"; location: string; service?: string };
+type TrackProps = { ctaType: "quote" | "chat" | "booking" | "email"; location: string; service?: string };
 
 /** A site link (locale-aware) that records a cta_click for GTM when clicked. */
 export function TrackedLink({
@@ -38,6 +38,22 @@ export function TrackedAnchor({
       className={className}
       onClick={() => track("cta_click", { cta_type: ctaType, cta_location: location, service })}
     >
+      {children}
+    </a>
+  );
+}
+
+/** A mailto link that records a cta_click for GTM when clicked. */
+export function TrackedMail({
+  href,
+  className,
+  children,
+  ctaType,
+  location,
+  service,
+}: TrackProps & { href: string; className?: string; children: React.ReactNode }) {
+  return (
+    <a href={href} className={className} onClick={() => track("cta_click", { cta_type: ctaType, cta_location: location, service })}>
       {children}
     </a>
   );
