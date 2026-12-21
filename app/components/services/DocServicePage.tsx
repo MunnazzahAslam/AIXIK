@@ -11,6 +11,7 @@ import { BOOKING_URL } from "@/lib/booking";
 import HeroVisual from "./HeroVisual";
 import Icon from "./Icon";
 import { Band, Tile, Tool, type Tone } from "./parts";
+import { SITE_URL } from "@/lib/site";
 
 const EMAIL = "info@aixik.eu";
 
@@ -39,7 +40,7 @@ export default async function DocServicePage({ service: s, doc, locale }: { serv
       description: doc.meta,
       url,
       areaServed: "Europe",
-      provider: { "@type": "Organization", name: "AIXIK", url: "https://aixik.eu" },
+      provider: { "@type": "Organization", name: "AIXIK", url: SITE_URL },
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: plainH1,

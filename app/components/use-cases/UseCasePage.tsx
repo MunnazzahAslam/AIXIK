@@ -6,6 +6,7 @@ import UseCasePlayer from "./UseCasePlayer";
 import UseCaseGallery from "./UseCaseGallery";
 import UseCaseCard from "./UseCaseCard";
 import AskAssistantButton from "./AskAssistantButton";
+import { SITE_URL } from "@/lib/site";
 
 /** A labelled block of the case page: the label sits beside the content on wide screens, above it on narrow ones. */
 function Block({ label, children }: { label: string; children: React.ReactNode }) {
@@ -38,13 +39,13 @@ export default async function UseCasePage({ useCase: u, locale }: { useCase: Use
     url,
     inLanguage: locale,
     genre: t("badge"),
-    creator: { "@type": "Organization", name: "AIXIK", url: "https://aixik.eu" },
-    image: `https://aixik.eu${u.video.poster}`,
+    creator: { "@type": "Organization", name: "AIXIK", url: SITE_URL },
+    image: `${SITE_URL}${u.video.poster}`,
     video: {
       "@type": "VideoObject",
       name: `${u.brand}: ${headline}`,
       description: u.videoSummary[locale],
-      thumbnailUrl: `https://aixik.eu${u.video.poster}`,
+      thumbnailUrl: `${SITE_URL}${u.video.poster}`,
       uploadDate: `${u.published}T00:00:00+00:00`,
       duration: `PT${u.video.seconds}S`,
       contentUrl: u.video.src1080,

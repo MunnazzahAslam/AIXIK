@@ -11,6 +11,7 @@ import PostCard from "@/app/components/blog/PostCard";
 import PreviewBar from "@/app/components/blog/PreviewBar";
 import { siteUrl } from "@/data/use-cases";
 import { BLOG_BASE, blogPath, formatDate, getPost, getPosts } from "@/lib/blog";
+import { SITE_URL } from "@/lib/site";
 
 type Params = Promise<{ locale: Locale; slug: string }>;
 
@@ -35,7 +36,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     ...(post.noindex && { robots: { index: false, follow: true } }),
     alternates: {
       // An article first published elsewhere points search engines at the original.
-      canonical: post.canonical || url,
+      // Kept on the preferred host when the original is one of our own pages.
+      canonical: post.canonical ? post.canonical.replace(/^https?:\/\/(www\.)?aixik\.eu/, SITE_URL) : url,
       languages: { ...languages, "x-default": siteUrl(post.locales.includes(routing.defaultLocale) ? routing.defaultLocale : locale, blogPath(slug)) },
     },
     openGraph: {
@@ -82,8 +84,8 @@ export default async function BlogPost({ params }: { params: Params }) {
     ...(post.category && { articleSection: post.category }),
     author: post.author
       ? { "@type": "Person", name: post.author.name, ...(post.author.role && { jobTitle: post.author.role }) }
-      : { "@type": "Organization", name: "AIXIK", url: "https://aixik.eu" },
-    publisher: { "@type": "Organization", name: "AIXIK", url: "https://aixik.eu" },
+      : { "@type": "Organization", name: "AIXIK", url: SITE_URL },
+    publisher: { "@type": "Organization", name: "AIXIK", url: SITE_URL },
   };
 
   return (

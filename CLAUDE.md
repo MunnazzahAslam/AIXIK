@@ -4,7 +4,7 @@
 
 AIXIK is the marketing/agency website for AIXIK, a software engineering and AI automation company registered in Germany. The site is a single-page landing with sections for services, process, team, and a call-to-action, plus two legally required routes (`/impressum` and `/privacy`).
 
-Live domain: `https://aixik.eu`
+Live domain: `https://www.aixik.eu` (aixik.eu redirects there)
 
 ---
 
@@ -165,6 +165,12 @@ These are placeholder values in the current codebase that must be replaced:
 | `app/layout.tsx` | Update `openGraph.url` if domain changes from `aixik.eu` |
 
 ---
+
+## Host, languages and sitemap
+
+- The preferred host is `https://www.aixik.eu` (`lib/site.ts`, `SITE_URL`). aixik.eu redirects there at Vercel. Build every canonical, hreflang, sitemap entry and absolute link from `SITE_URL`; never hard-code `https://aixik.eu`.
+- The URL alone decides the language (`localeDetection: false`, `localeCookie: false` in `i18n/routing.ts`). The language switch in `Nav.tsx` links straight to the other language's final URL.
+- `app/sitemap.ts` lists every English and German page as its own entry. When you change a page's content, update its date in `data/page-dates.ts` (used for `lastmod`); blog dates come from Sanity.
 
 ## Things to never change
 
