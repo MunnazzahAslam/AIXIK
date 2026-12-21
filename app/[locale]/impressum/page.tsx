@@ -22,6 +22,16 @@ export async function generateMetadata({
       canonical: `${SITE_URL}${path}`,
       languages: { en: `${SITE_URL}/impressum`, de: `${SITE_URL}/de/impressum`, "x-default": `${SITE_URL}/impressum` },
     },
+    // Its own share preview, not the homepage's.
+    openGraph: {
+      type: "website",
+      url: `${SITE_URL}${path}`,
+      siteName: "AIXIK",
+      title: `${t("metaTitle")} | AIXIK`,
+      description: t("metaDescription"),
+      locale: locale === "de" ? "de_DE" : "en_EU",
+      images: ["/opengraph-image"],
+    },
   };
 }
 
