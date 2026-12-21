@@ -13,6 +13,7 @@ import PostCard from "../blog/PostCard";
 import HeroVisual from "./HeroVisual";
 import Icon, { type IconName } from "./Icon";
 import { Band, Tile, Tool, type Tone } from "./parts";
+import { SITE_URL } from "@/lib/site";
 
 /**
  * One service, in the same order for every service, skipping sections it has no content for:
@@ -54,7 +55,7 @@ export default async function ServicePage({ service: s, locale }: { service: Ser
       description: s.meta.description[locale],
       url,
       areaServed: "Europe",
-      provider: { "@type": "Organization", name: "AIXIK", url: "https://aixik.eu" },
+      provider: { "@type": "Organization", name: "AIXIK", url: SITE_URL },
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: title,

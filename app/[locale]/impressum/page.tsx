@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import type { Locale } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
+import { SITE_URL } from "@/lib/site";
 
 export async function generateMetadata({
   params,
@@ -16,8 +17,10 @@ export async function generateMetadata({
   return {
     title: t("metaTitle"),
     description: t("metaDescription"),
+    // The English and German versions are translations of each other, so each names both.
     alternates: {
-      canonical: `https://aixik.eu${path}`,
+      canonical: `${SITE_URL}${path}`,
+      languages: { en: `${SITE_URL}/impressum`, de: `${SITE_URL}/de/impressum`, "x-default": `${SITE_URL}/impressum` },
     },
   };
 }

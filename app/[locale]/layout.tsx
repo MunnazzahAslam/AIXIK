@@ -10,6 +10,7 @@ import type { Locale } from "@/i18n/routing";
 import ChatWidget from "../components/ChatWidget";
 import CookieConsent from "../components/CookieConsent";
 import { GTM_HEAD_SCRIPT, GTM_ID } from "@/lib/gtm";
+import { SITE_URL } from "@/lib/site";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -46,7 +47,7 @@ export async function generateMetadata({
   const path = locale === routing.defaultLocale ? "" : `/${locale}`;
 
   return {
-    metadataBase: new URL("https://aixik.eu"),
+    metadataBase: new URL(SITE_URL),
     title: {
       default: t("titleDefault"),
       template: "%s | AIXIK",
@@ -63,7 +64,7 @@ export async function generateMetadata({
       "GDPR compliant software",
       "software agency Germany",
     ],
-    authors: [{ name: "AIXIK", url: "https://aixik.eu" }],
+    authors: [{ name: "AIXIK", url: SITE_URL }],
     creator: "AIXIK",
     publisher: "AIXIK",
     robots: {
@@ -77,7 +78,7 @@ export async function generateMetadata({
     openGraph: {
       type: "website",
       locale: locale === "de" ? "de_DE" : "en_EU",
-      url: `https://aixik.eu${path}`,
+      url: `${SITE_URL}${path}`,
       siteName: "AIXIK",
       title: t("titleDefault"),
       description: t("ogDescription"),
@@ -88,10 +89,11 @@ export async function generateMetadata({
       description: t("twitterDescription"),
     },
     alternates: {
-      canonical: `https://aixik.eu${path}`,
+      canonical: `${SITE_URL}${path}`,
       languages: {
-        en: "https://aixik.eu",
-        de: "https://aixik.eu/de",
+        en: SITE_URL,
+        de: `${SITE_URL}/de`,
+        "x-default": SITE_URL,
       },
     },
   };
@@ -119,7 +121,7 @@ export default async function RootLayout({
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     name: "AIXIK",
-    url: "https://aixik.eu",
+    url: SITE_URL,
     email: "info@aixik.eu",
     description: t("description"),
     areaServed: "Europe",

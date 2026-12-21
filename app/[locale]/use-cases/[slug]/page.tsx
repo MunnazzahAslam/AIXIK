@@ -6,6 +6,7 @@ import Nav from "@/app/components/Nav";
 import Footer from "@/app/components/Footer";
 import UseCasePage from "@/app/components/use-cases/UseCasePage";
 import { USE_CASES, findUseCase, siteUrl, useCasePath } from "@/data/use-cases";
+import { SITE_URL } from "@/lib/site";
 
 type Params = Promise<{ locale: Locale; slug: string }>;
 
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const url = siteUrl(locale, useCasePath(locale, u));
   const title = `${u.headline[locale]} · ${t("titleSuffix")} · AIXIK`;
   const description = u.meta.description[locale];
-  const image = { url: `https://aixik.eu${u.video.poster}`, width: 1920, height: 1080, alt: `${u.brand}: ${u.headline[locale]}` };
+  const image = { url: `${SITE_URL}${u.video.poster}`, width: 1920, height: 1080, alt: `${u.brand}: ${u.headline[locale]}` };
 
   return {
     title: { absolute: title },

@@ -1,4 +1,5 @@
 import type { Locale } from "@/i18n/routing";
+import { SITE_URL } from "@/lib/site";
 
 /**
  * The four use cases, in the order they appear. Everything a card or a case
@@ -470,7 +471,7 @@ export const USE_CASES_BASE: Localised = { en: "/use-cases", de: "/anwendungsfae
 export const useCasePath = (locale: Locale, useCase: UseCase) => `${USE_CASES_BASE[locale]}/${useCase.slug[locale]}`;
 
 /** Full URL for metadata, hreflang and the sitemap. English is unprefixed, German lives under /de. */
-export const siteUrl = (locale: Locale, path: string) => `https://aixik.eu${locale === "de" ? "/de" : ""}${path}`;
+export const siteUrl = (locale: Locale, path: string) => `${SITE_URL}${locale === "de" ? "/de" : ""}${path}`;
 
 export const findUseCase = (locale: Locale, slug: string) => USE_CASES.find((u) => u.slug[locale] === slug) ?? null;
 

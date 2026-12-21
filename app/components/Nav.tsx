@@ -2,7 +2,8 @@
 import { useState, useEffect } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
-import type { Locale } from "@/i18n/routing";
+import NextLink from "next/link";
+import { routing, type Locale } from "@/i18n/routing";
 import { USE_CASES_BASE } from "@/data/use-cases";
 import { SERVICES_BASE, pathInLocale } from "@/data/service-paths";
 import AIXIKLogo from "./AIXIKLogo";
@@ -19,6 +20,10 @@ export default function Nav() {
   // Use-case and service pages have different addresses per language, so the switch maps
   // the path rather than reusing it.
   const otherLocalePath = pathInLocale(pathname, locale, otherLocale);
+  // The switch links straight to the other language's final address (no /en/… prefix that
+  // only redirects), so it never passes through a redirect or sets a language preference.
+  const otherLocaleHref =
+    otherLocale === routing.defaultLocale ? otherLocalePath : `/${otherLocale}${otherLocalePath === "/" ? "" : otherLocalePath}`;
 
   const links = [
     [t("services"), SERVICES_BASE[locale]],
@@ -124,16 +129,16 @@ export default function Nav() {
 
           {/* Desktop CTA + language switch — far right */}
           <div className="hidden lg:flex items-center gap-5 ml-auto shrink-0">
-            <Link
-              href={otherLocalePath}
-              locale={otherLocale}
+            <NextLink
+              href={otherLocaleHref}
+              hrefLang={otherLocale}
               className="font-body font-medium text-[13px] transition-opacity duration-200"
               style={{ color: textColor, opacity: 0.6 }}
               onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.opacity = "1"; }}
               onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.opacity = "0.6"; }}
             >
               {otherLocale.toUpperCase()}
-            </Link>
+            </NextLink>
             <button
               onClick={scrollToContact}
               className="font-body font-bold text-[13px] px-6 py-[10px] transition-colors duration-200"
@@ -194,15 +199,15 @@ export default function Nav() {
               {label}
             </Link>
           ))}
-          <Link
-            href={otherLocalePath}
-            locale={otherLocale}
+          <NextLink
+            href={otherLocaleHref}
+            hrefLang={otherLocale}
             className="font-body text-sm font-semibold transition-colors duration-200"
             style={{ color: "var(--section-dark-muted)" }}
             onClick={() => setOpen(false)}
           >
             {otherLocale.toUpperCase()}
-          </Link>
+          </NextLink>
           <button
             className="mt-4 font-body text-sm font-semibold px-8 py-4"
             style={{

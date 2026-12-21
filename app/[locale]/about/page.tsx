@@ -5,6 +5,7 @@ import type { Locale } from "@/i18n/routing";
 import Nav from "@/app/components/Nav";
 import Footer from "@/app/components/Footer";
 import AboutContent from "@/app/components/AboutContent";
+import { SITE_URL } from "@/lib/site";
 
 export async function generateMetadata({
   params,
@@ -18,8 +19,10 @@ export async function generateMetadata({
   return {
     title: t("metaTitle"),
     description: t("metaDescription"),
+    // The English and German versions are translations of each other, so each names both.
     alternates: {
-      canonical: `https://aixik.eu${path}`,
+      canonical: `${SITE_URL}${path}`,
+      languages: { en: `${SITE_URL}/about`, de: `${SITE_URL}/de/about`, "x-default": `${SITE_URL}/about` },
     },
   };
 }
