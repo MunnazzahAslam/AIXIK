@@ -301,7 +301,7 @@ export default async function DocServicePage({ service: s, doc, locale }: { serv
                       <span className="sr-only">
                         {t("stepLabel")} {i + 1}:{" "}
                       </span>
-                      {g.h3}
+                      {g.h3.replace(/^(Schritt|Step) \d+:\s*/, "")}
                     </h3>
                     {paras(g.paras)}
                   </div>
@@ -460,7 +460,7 @@ export default async function DocServicePage({ service: s, doc, locale }: { serv
               ))}
               <div className="sv-ctas">
                 {button(doc.hero.primary, "uc-btn uc-btn-primary", "service_hero")}
-                {button(doc.hero.secondary, "uc-btn uc-btn-ghost", "service_hero")}
+                {doc.hero.secondary && button(doc.hero.secondary, "uc-btn uc-btn-ghost", "service_hero")}
               </div>
             </div>
             <HeroVisual id={s.id} locale={locale} />
@@ -531,7 +531,7 @@ export default async function DocServicePage({ service: s, doc, locale }: { serv
             <h2 className="sv-h2">{doc.closing.h2}</h2>
             <div className="sv-ctas">
               {button(doc.closing.primary, "uc-btn sv-btn-white", "service_bottom")}
-              {button(doc.closing.secondary, "uc-btn sv-btn-outline", "service_bottom")}
+              {doc.closing.secondary && button(doc.closing.secondary, "uc-btn sv-btn-outline", "service_bottom")}
             </div>
             {doc.closing.tagline && <p className="sv-tagline">{doc.closing.tagline}</p>}
           </div>
