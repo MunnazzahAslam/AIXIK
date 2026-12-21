@@ -482,8 +482,10 @@ export const nextUseCase = (useCase: UseCase) => USE_CASES[(USE_CASES.indexOf(us
  * paths differ per language, so the path can't just be reused like elsewhere.
  */
 export function pathInLocale(pathname: string, from: Locale, to: Locale) {
-  const base = USE_CASES_BASE[from];
-  if (pathname !== base && !pathname.startsWith(`${base}/`)) return pathname;
+  // A German page rendered ahead of time reports the route file's path (/use-cases/…),
+  // not its address (/anwendungsfaelle/…), so both are recognised.
+  const base = [USE_CASES_BASE[from], USE_CASES_BASE.en].find((b) => pathname === b || pathname.startsWith(`${b}/`));
+  if (!base) return pathname;
   const slug = pathname.slice(base.length + 1).replace(/\/$/, "");
   if (!slug) return USE_CASES_BASE[to];
   const useCase = findUseCase(from, slug);

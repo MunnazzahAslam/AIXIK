@@ -27,6 +27,10 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // English has no /en prefix. The old language switch linked to /en/… addresses, which
+      // only redirected; they now redirect permanently, in one hop, to the final English URL.
+      { source: "/en", destination: "/", permanent: true },
+      { source: "/en/:path*", destination: "/:path*", permanent: true },
       { source: "/de/use-cases", destination: "/de/anwendungsfaelle", permanent: true },
       { source: "/de/use-cases/:slug", destination: "/de/anwendungsfaelle/:slug", permanent: true },
       { source: "/de/services", destination: "/de/leistungen", permanent: true },
