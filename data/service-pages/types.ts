@@ -68,9 +68,9 @@ export type PageDoc = {
     benefitsIntro?: string;
     benefits?: Item[];
     primary: Cta;
-    secondary: Cta;
+    secondary?: Cta;
   };
   sections: Section[];
   faq: { h2: string; items: { q: string; a: string[] }[] };
-  closing: { h2: string; paras: string[]; primary: Cta; secondary: Cta; tagline?: string };
+  closing: { h2: string; paras: string[]; primary: Cta; secondary?: Cta; tagline?: string };
 };
