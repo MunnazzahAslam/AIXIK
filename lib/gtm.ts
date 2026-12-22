@@ -3,13 +3,15 @@ export const CONSENT_KEY = "aixik_consent";
 
 // Runs inline at the top of <head>, before anything else. Sets Google Consent
 // Mode v2 defaults to "denied" (or "granted" for a visitor who already
-// accepted), then starts Google's standard GTM loader. Tags in the container
+// accepted), marks returning visitors so the server-rendered cookie banner stays
+// hidden for them from the first paint, then starts Google's standard GTM loader. Tags in the container
 // see the consent state and only set cookies once it is granted.
 export const GTM_HEAD_SCRIPT = `
 window.dataLayer=window.dataLayer||[];
 function gtag(){dataLayer.push(arguments);}
 var c=null;try{c=localStorage.getItem(${JSON.stringify(CONSENT_KEY)});}catch(e){}
 var s=c==="granted"?"granted":"denied";
+if(c==="granted"||c==="denied")document.documentElement.setAttribute("data-consent-stored","");
 gtag("consent","default",{ad_storage:s,ad_user_data:s,ad_personalization:s,analytics_storage:s,wait_for_update:500});
 gtag("set","ads_data_redaction",s==="denied");
 (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':

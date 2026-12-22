@@ -67,13 +67,22 @@ export function CookieSettingsButton({ className }: { className?: string }) {
 
 export default function CookieConsent() {
   const t = useTranslations("Consent");
-  const [visible, setVisible] = useState(false);
+  // The banner is part of the server HTML, so first-time visitors see it with the first
+  // paint instead of after the JavaScript has loaded (it was the largest element on short
+  // pages and held back LCP). Returning visitors never see it: the <head> script marks
+  // them before the first paint and CSS hides it, then it is removed here.
+  const [visible, setVisible] = useState(true);
+  // Opened again from "Cookie settings": shown even though a choice is stored.
+  const [reopened, setReopened] = useState(false);
 
   useEffect(() => {
     // A stored "granted" was already applied by the <head> script.
-    if (readChoice() === null) setVisible(true);
+    if (readChoice() !== null) setVisible(false);
 
-    const open = () => setVisible(true);
+    const open = () => {
+      setReopened(true);
+      setVisible(true);
+    };
     window.addEventListener(OPEN_EVENT, open);
     return () => window.removeEventListener(OPEN_EVENT, open);
   }, []);
@@ -95,6 +104,8 @@ export default function CookieConsent() {
   // A slim bar along the bottom edge, so it doesn't sit over the page's main buttons.
   return (
     <div
+      data-consent-banner=""
+      data-reopened={reopened ? "" : undefined}
       className="fixed z-[70] inset-x-0 bottom-0 sm:inset-x-auto sm:bottom-5 sm:left-1/2 sm:-translate-x-1/2 sm:w-[min(880px,calc(100%-48px))] font-body px-4 pt-3.5 pb-4 sm:p-4 sm:pl-6 rounded-t-2xl sm:rounded-2xl"
       style={{
         backgroundColor: "var(--section-light)",
