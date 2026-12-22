@@ -28,16 +28,24 @@ export default function GlobeBackground() {
     camera.position.set(0, 10, 30);
 
     // Renderer
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    // Phones get a lighter version of the same scene: fewer grid points, no antialiasing and
+    // a lower pixel ratio, which cuts the work per frame several times over.
+    const small = window.innerWidth < 1024;
+    const renderer = new THREE.WebGLRenderer({ antialias: !small, alpha: true });
     renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, small ? 1.5 : 2));
+    // Fades in, so the wave appearing after the page has loaded doesn't jump in.
+    renderer.domElement.style.opacity = "0";
+    renderer.domElement.style.transition = "opacity 1.2s ease";
     container.appendChild(renderer.domElement);
+    requestAnimationFrame(() => requestAnimationFrame(() => (renderer.domElement.style.opacity = "1")));
 
     // Wave grid
     const waveGroup = new THREE.Group();
     scene.add(waveGroup);
 
-    const geometry = new THREE.PlaneGeometry(150, 150, 80, 80);
+    const segments = small ? 64 : 80;
+    const geometry = new THREE.PlaneGeometry(150, 150, segments, segments);
     geometry.rotateX(-Math.PI / 2);
 
     const wireframeMaterial = new THREE.MeshBasicMaterial({
@@ -84,7 +92,14 @@ export default function GlobeBackground() {
     const clock = new THREE.Clock();
     let rafId: number;
 
+    // Only draws while the hero is on screen and the tab is visible.
+    let onScreen = true;
+    let running = false;
     const animate = () => {
+      if (!onScreen || document.hidden) {
+        running = false;
+        return;
+      }
       rafId = requestAnimationFrame(animate);
 
       const time = clock.getElapsedTime();
@@ -106,10 +121,24 @@ export default function GlobeBackground() {
 
       renderer.render(scene, camera);
     };
-    animate();
+    const resume = () => {
+      if (!running && onScreen && !document.hidden) {
+        running = true;
+        animate();
+      }
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      resume();
+    });
+    observer.observe(container);
+    document.addEventListener("visibilitychange", resume);
+    resume();
 
     return () => {
       cancelAnimationFrame(rafId);
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", resume);
       document.removeEventListener("mousemove", onMouseMove);
       document.removeEventListener("touchmove", onTouchMove);
       window.removeEventListener("resize", onResize);

@@ -140,6 +140,8 @@ export default async function RootLayout({
   return (
     <html
       lang={locale}
+      // The <head> script adds data-consent-stored before React loads.
+      suppressHydrationWarning
       className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <head>

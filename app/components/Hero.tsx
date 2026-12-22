@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import { scrambleFrame } from "@/lib/scrambleText";
@@ -101,6 +101,34 @@ export default function Hero() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // The 3D wave is heavy (Three.js plus a per-frame loop), so it starts only once the page
+  // has loaded and the browser is idle: it can't hold back the first view. Visitors who
+  // asked for reduced motion or data saver get a still grid instead.
+  const [globe, setGlobe] = useState(false);
+  const [still, setStill] = useState(false);
+  useEffect(() => {
+    const nav = navigator as Navigator & { connection?: { saveData?: boolean } };
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || nav.connection?.saveData) {
+      setStill(true);
+      return;
+    }
+    let idleId: number | undefined;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const start = () => {
+      const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
+      if (w.requestIdleCallback) idleId = w.requestIdleCallback(() => setGlobe(true), { timeout: 3000 });
+      else timer = setTimeout(() => setGlobe(true), 1500);
+    };
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+    return () => {
+      window.removeEventListener("load", start);
+      const w = window as Window & { cancelIdleCallback?: (id: number) => void };
+      if (idleId !== undefined) w.cancelIdleCallback?.(idleId);
+      if (timer) clearTimeout(timer);
+    };
+  }, []);
+
   const scrollToContact = () => {
     track("cta_click", { cta_type: "quote", cta_location: "home_hero" });
     document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
@@ -117,7 +145,8 @@ export default function Hero() {
       className="relative flex flex-col pt-[72px]"
       style={{ backgroundColor: "var(--section-dark)", zIndex: 0 }}
     >
-      <GlobeBackground />
+      {globe && <GlobeBackground />}
+      {still && <div className="hero-grid-still" aria-hidden="true" />}
 
       {/* At least the first viewport (minus nav padding) so the curve at the
           section's bottom stays below the fold instead of poking into view

@@ -1918,3 +1918,21 @@ h6 {
   .ed-title { font-size: 44px; }
   .ed-quote { font-size: 20px; }
 }
+
+/* Cookie banner: hidden from the first paint for visitors who already chose (see lib/gtm.ts). */
+html[data-consent-stored] [data-consent-banner]:not([data-reopened]) { display: none; }
+
+/* Home hero on phones and for reduced motion: a still grid in the style of the 3D wave,
+   drawn by CSS instead of loading Three.js. */
+.hero-grid-still { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.hero-grid-still::before {
+  content: ""; position: absolute; left: -50%; right: -50%; top: 38%; height: 120%;
+  background-image:
+    linear-gradient(rgba(99, 120, 189, 0.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99, 120, 189, 0.22) 1px, transparent 1px);
+  background-size: 44px 44px;
+  transform: perspective(420px) rotateX(62deg);
+  transform-origin: 50% 0;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 60%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 60%, transparent);
+}

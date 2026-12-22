@@ -129,16 +129,13 @@ export default function Nav() {
 
           {/* Desktop CTA + language switch — far right */}
           <div className="hidden lg:flex items-center gap-5 ml-auto shrink-0">
-            <NextLink
-              href={otherLocaleHref}
-              hrefLang={otherLocale}
-              className="font-body font-medium text-[13px] transition-opacity duration-200"
-              style={{ color: textColor, opacity: 0.6 }}
-              onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.opacity = "1"; }}
-              onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.opacity = "0.6"; }}
-            >
-              {otherLocale.toUpperCase()}
-            </NextLink>
+            <LanguageSwitch
+              locale={locale}
+              otherHref={otherLocaleHref}
+              label={t("language")}
+              color={textColor}
+              className="text-[13px]"
+            />
             <button
               onClick={scrollToContact}
               className="font-body font-bold text-[13px] px-6 py-[10px] transition-colors duration-200"
@@ -199,15 +196,14 @@ export default function Nav() {
               {label}
             </Link>
           ))}
-          <NextLink
-            href={otherLocaleHref}
-            hrefLang={otherLocale}
-            className="font-body text-sm font-semibold transition-colors duration-200"
-            style={{ color: "var(--section-dark-muted)" }}
-            onClick={() => setOpen(false)}
-          >
-            {otherLocale.toUpperCase()}
-          </NextLink>
+          <LanguageSwitch
+            locale={locale}
+            otherHref={otherLocaleHref}
+            label={t("language")}
+            color="var(--section-dark-text)"
+            className="text-sm"
+            onNavigate={() => setOpen(false)}
+          />
           <button
             className="mt-4 font-body text-sm font-semibold px-8 py-4"
             style={{
@@ -224,5 +220,59 @@ export default function Nav() {
         </div>
       )}
     </>
+  );
+}
+
+/**
+ * Both languages, always in the same order (EN | DE). The current one is highlighted and is
+ * not a link; the other links straight to the same page in that language.
+ */
+function LanguageSwitch({
+  locale,
+  otherHref,
+  label,
+  color,
+  className = "",
+  onNavigate,
+}: {
+  locale: Locale;
+  otherHref: string;
+  label: string;
+  color: string;
+  className?: string;
+  onNavigate?: () => void;
+}) {
+  return (
+    <div role="group" aria-label={label} className={`flex items-center gap-2 font-body ${className}`} style={{ color }}>
+      {routing.locales.map((l, i) => (
+        <span key={l} className="flex items-center gap-2">
+          {i > 0 && (
+            <span aria-hidden="true" style={{ opacity: 0.35 }}>
+              |
+            </span>
+          )}
+          {l === locale ? (
+            <span
+              aria-current="true"
+              lang={l}
+              className="font-bold underline underline-offset-[6px] decoration-2"
+              style={{ textDecorationColor: "#2563EB" }}
+            >
+              {l.toUpperCase()}
+            </span>
+          ) : (
+            <NextLink
+              href={otherHref}
+              hrefLang={l}
+              lang={l}
+              onClick={onNavigate}
+              className="font-medium opacity-60 hover:opacity-100 transition-opacity duration-200"
+            >
+              {l.toUpperCase()}
+            </NextLink>
+          )}
+        </span>
+      ))}
+    </div>
   );
 }
