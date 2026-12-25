@@ -5,9 +5,11 @@ import { PAGE_DATES } from "@/data/page-dates";
 import { routing, type Locale } from "@/i18n/routing";
 import { BLOG_BASE, blogPath, getPosts } from "@/lib/blog";
 
-// Built on each request instead of once at build time: a prebuilt sitemap did
-// not pick up newly published articles. The blog data behind it is still cached.
-export const dynamic = "force-dynamic";
+// Served from cache and rebuilt at most once an hour, so crawlers always get an instant
+// answer. Publishing an article refreshes it straight away (the blog data carries the
+// blog cache tag the Sanity webhook revalidates). Rebuilt on each request before, which
+// made every fetch depend on Sanity answering in time.
+export const revalidate = 3600;
 
 type Page = {
   /** The page's path in each language, without the /de prefix. */
@@ -47,7 +49,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   // Blog: articles per language from Sanity; the index changes when its newest article does.
-  const listed = await Promise.all(routing.locales.map((locale) => getPosts(locale)));
+  // If Sanity can't be reached, the sitemap still lists every other page instead of failing.
+  let listed: Awaited<ReturnType<typeof getPosts>>[] = [];
+  try {
+    listed = await Promise.all(routing.locales.map((locale) => getPosts(locale)));
+  } catch (error) {
+    console.error("[sitemap] blog articles unavailable, listing the other pages only:", error);
+  }
   const posts = listed.flat().filter((post) => !post.noindex);
   const newest = (locale: Locale) => {
     const inLocale = posts.filter((p) => p.locale === locale).map((p) => new Date(p.updated ?? p.date).getTime());
